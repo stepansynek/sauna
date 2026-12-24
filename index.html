@@ -18,8 +18,7 @@
 html{-webkit-text-size-adjust:100%}
 body{background:var(--med);color:var(--kura);font:400 clamp(1.13rem,.98rem + .6vw,1.45rem)/1.5 "Funnel Display",system-ui,sans-serif;overflow-wrap:break-word}
 img,svg{display:block;max-width:100%}
-h1,h2{font-weight:700;letter-spacing:-.03em;line-height:1;text-wrap:balance}
-h2{font-size:clamp(2.3rem,1.5rem + 3.9vw,5rem)}
+h1{font-weight:700;letter-spacing:-.03em;line-height:1;text-wrap:balance}
 p{text-wrap:pretty;max-width:34em}
 
 /* vstup: jeden pohyb, projdete dveřmi */
@@ -36,48 +35,21 @@ p{text-wrap:pretty;max-width:34em}
 .dal{position:absolute;left:var(--okraj);bottom:max(1.8rem,env(safe-area-inset-bottom));font-weight:600;color:#fff;text-decoration:underline;text-underline-offset:.3em;text-decoration-thickness:2px;padding:.4rem 0}
 .vitej{bottom:max(2.2rem,env(safe-area-inset-bottom));opacity:0;font-size:clamp(2.3rem,1.5rem + 3.9vw,5rem);font-weight:700;letter-spacing:-.03em;line-height:1.02;max-width:11em}
 
-.blok{padding:clamp(4.5rem,12vw,10rem) var(--okraj)}
-.dopis p{font-size:clamp(1.75rem,1.15rem + 2.7vw,3.7rem);line-height:1.16;letter-spacing:-.022em;font-weight:500;max-width:19em}
-.dopis p+p{margin-top:.75em}
-
-.vyhled{position:relative}
-.vyhled img{width:100%;height:auto;aspect-ratio:5/6;object-fit:cover}
-.vyhled p{padding:1.1rem var(--okraj) 0}
-
-.pudorys{display:grid;gap:3rem;grid-template-columns:minmax(0,1fr)}
-.pudorys svg{width:min(100%,21rem);height:auto;margin:auto}
+.dopis{max-width:50rem;margin:0 auto;padding:clamp(4.5rem,12vw,9rem) 0 clamp(5rem,14vw,10rem);font-size:clamp(1.32rem,1.1rem + .95vw,1.8rem);line-height:1.42;font-weight:450}
+.dopis p{padding:0 var(--okraj);max-width:none}
+.dopis p+p{margin-top:1em}
+.dopis .uvod{font-size:clamp(2.5rem,1.6rem + 3.8vw,4.6rem);line-height:1.04;letter-spacing:-.03em;font-weight:700;text-wrap:balance}
+.siroky{width:100%;height:auto;margin:clamp(3.2rem,9vw,5.5rem) 0 1.7rem}
+.dopis svg{width:min(66vw,20rem);height:auto;margin:clamp(3.6rem,10vw,6rem) var(--okraj) 2rem}
+.dopis .rez{background:#c9c9c8}
+.rez+p{margin-bottom:clamp(3rem,8vw,5rem)}
 .zed{fill:var(--trám)}.dira{fill:var(--med)}.lam{fill:var(--svetlo)}.kamna{fill:var(--kura)}
 .kridlo{stroke:var(--kura);stroke-width:1.4;fill:none}.oblouk{stroke:var(--kura);stroke-width:.5;stroke-dasharray:1.6 1.4;fill:none}
-.pudorys text{font-size:7.4px;font-weight:600;text-anchor:middle;fill:var(--kura)}
-.pudorys .nak{fill:var(--svetlo)}.pudorys .nal{paint-order:stroke;stroke:var(--svetlo);stroke-width:4px;stroke-linejoin:round}
-.jak{display:grid;gap:1.9rem;margin-top:2.4rem}
-.jak dt{font-weight:700;font-size:1.22em;line-height:1.2;letter-spacing:-.012em}
-.jak dd{margin:.25rem 0 0;max-width:27em}
-
-.stena{background:#c9c9c8;display:grid;grid-template-columns:minmax(0,1fr);gap:2rem}
-.stena img{width:100%;height:auto}
-.stena ol,.vikendy ol{padding:0;list-style:none}
-.stena ol{margin-top:1.6rem}
-.stena li{padding:.45rem 0}
-.stena b{font-weight:700}
-
-.vikendy ol{counter-reset:v;margin-top:2.6rem;display:grid;gap:1.35rem}
-.vikendy li{counter-increment:v;display:grid;grid-template-columns:2.1rem 1fr;align-items:baseline;max-width:30em}
-.vikendy li::before{content:counter(v);font-weight:700;font-size:1.5em;line-height:1}
-.vikendy li:last-child{font-weight:700}
-
-.konec{background:var(--trám);color:var(--svetlo)}
-.konec h2{font-size:clamp(3.2rem,15vw,11rem)}
-.konec p{margin-top:1.4rem;font-size:1.25em}
+.dopis text{font-size:8px;font-weight:600;text-anchor:middle;fill:var(--kura)}
+.dopis .nak{fill:var(--svetlo)}.dopis .nal{paint-order:stroke;stroke:var(--svetlo);stroke-width:4px;stroke-linejoin:round}
+.dopis .podpis{margin-top:clamp(3.5rem,10vw,6rem);font-size:clamp(2rem,1.4rem + 2.6vw,3.4rem);line-height:1.12;letter-spacing:-.025em;font-weight:700}
 a:focus-visible{outline:3px solid #fff;outline-offset:6px}
 
-@media (min-width:56rem){
-  .vyhled{display:grid;grid-template-columns:minmax(0,1.25fr) minmax(0,1fr);align-items:end}
-  .vyhled p{padding:0 var(--okraj) 1rem 3rem;font-size:1.25em}
-  .pudorys{grid-template-columns:minmax(0,1fr) minmax(0,1.25fr);align-items:center;gap:6vw}
-  .pudorys svg{width:min(100%,25rem)}
-  .stena{grid-template-columns:minmax(0,1.35fr) minmax(0,1fr);align-items:center;gap:5vw}
-}
 @media (prefers-reduced-motion:reduce){
   .vstup{height:auto}.scena{position:relative;height:auto;display:flex;flex-direction:column}.venku{order:-1}
   .scena img{position:static;flex:none;height:100vh;height:100svh;opacity:1!important;transform:none!important}
@@ -95,51 +67,28 @@ a:focus-visible{outline:3px solid #fff;outline-offset:6px}
     <div class="stin"></div>
     <div class="titul"><h1>Sauna</h1><p>Vánoce 2026</p></div>
     <a class="dal" href="#dopis">Pojďte dál</a>
-    <p class="vitej">Takhle to bude vypadat uvnitř.</p>
+    <p class="vitej">Takhle nějak to bude uvnitř.</p>
   </div>
 </section>
 
-<section class="blok dopis" id="dopis">
-  <p>Mami, tati, z&nbsp;kůlny na zahradě bude sauna.</p>
-  <p>Všechno je změřené a&nbsp;nakreslené. Postavím ji sám, o&nbsp;víkendech v&nbsp;roce&nbsp;2027.</p>
-</section>
+<div class="dopis" id="dopis">
+  <p class="uvod">Mami, tati, z&nbsp;kůlny vám udělám saunu.</p>
+  <p>Změřenou a&nbsp;nakreslenou už ji mám, stavět začnu příští rok o&nbsp;víkendech.</p>
 
-<section class="vyhled">
-  <img src="o/lavice-1800.webp" srcset="o/lavice-900.webp 900w,o/lavice-1800.webp 1800w" sizes="(min-width:56rem) 56vw,100vw" width="1800" height="2160" loading="lazy" alt="Pohled z horní lavice přes prosklené dveře na cihlovou cestu a zahradu">
-  <p>Z&nbsp;horní lavice uvidíte skleněnými dveřmi na zahradu. Kamna stojí za dřevěnou ohrádkou.</p>
-</section>
+  <img class="siroky" src="o/lavice-1800.webp" srcset="o/lavice-900.webp 900w,o/lavice-1800.webp 1800w" sizes="(min-width:56rem) 50rem,100vw" width="1800" height="2160" loading="lazy" alt="Pohled z horní lavice přes prosklené dveře na cihlovou cestu a zahradu">
+  <p>Tohle uvidíte z&nbsp;horní lavice. Když necháte venkovní dveře otevřené, koukáte rovnou na zahradu. Kamna budou v&nbsp;rohu za ohrádkou, ať se o&nbsp;ně nikdo nespálí.</p>
 
-<section class="blok pudorys">
-  <svg viewBox="-6 -6 152 312" role="img" aria-label="Půdorys: vzadu dvě lavice, vlevo u dveří kamna, před prosklenými dveřmi závětří"><rect class="zed" x="-2.5" y="-2.5" width="145.0" height="228.5"/><rect class="zed" x="-2.5" y="226.0" width="2.5" height="74.0"/><rect class="zed" x="140.0" y="226.0" width="2.5" height="74.0"/><rect class="dira" x="13.2" y="13.2" width="113.5" height="202.2"/><rect class="dira" x="57.0" y="215.5" width="69.0" height="10.5"/><rect class="lam" x="13.8" y="104.2" width="112.5" height="9.0"/><rect class="lam" x="13.8" y="93.9" width="112.5" height="9.0"/><rect class="lam" x="13.8" y="83.6" width="112.5" height="9.0"/><rect class="lam" x="13.8" y="73.2" width="112.5" height="9.0"/><rect class="lam" x="13.8" y="64.2" width="112.5" height="9.0"/><rect class="lam" x="13.8" y="54.0" width="112.5" height="9.0"/><rect class="lam" x="13.8" y="43.9" width="112.5" height="9.0"/><rect class="lam" x="13.8" y="33.6" width="112.5" height="9.0"/><rect class="lam" x="13.8" y="23.4" width="112.5" height="9.0"/><rect class="lam" x="13.8" y="13.2" width="112.5" height="9.0"/><rect class="kamna" x="13.2" y="164.5" width="31.0" height="45.0"/><path class="kridlo" d="M122.5 226.0V288.0"/><path class="oblouk" d="M122.5 288.0A62.0 62.0 0 0 1 60.5 226.0"/><text class="nal" x="70.0" y="46.2">horní lavice</text><text class="nal" x="70.0" y="95.8">spodní lavice</text><text class="nak" x="28.8" y="189.0">kamna</text><text class="" x="33.0" y="267.0">závětří</text></svg>
-  <div>
-    <h2>Malá, ale pro čtyři</h2>
-    <dl class="jak">
-      <div><dt>Dva nahoře, dva dole</dt><dd>Uvnitř bude 1,1 × 2,0 metru. Nahoře je tepleji, dole si odpočinete.</dd></div>
-      <div><dt>Zapnete ji z&nbsp;mobilu</dt><dd>Kamna začnou hřát, ještě když sedíte doma.</dd></div>
-      <div><dt>Ven se dostanete vždycky</dt><dd>Skleněné dveře se otevírají ven a&nbsp;nemají žádnou západku.</dd></div>
-      <div><dt>Mezi zahradou a&nbsp;teplem je závětří</dt><dd>Drží teplo uvnitř a&nbsp;pověsíte si tam ručníky.</dd></div>
-    </dl>
-  </div>
-</section>
+  <svg viewBox="-2.5 -2.5 145 302.5" role="img" aria-label="Půdorys: vzadu dvě lavice, vlevo u dveří kamna, před prosklenými dveřmi závětří"><rect class="zed" x="-2.5" y="-2.5" width="145.0" height="228.5"/><rect class="zed" x="-2.5" y="226.0" width="2.5" height="74.0"/><rect class="zed" x="140.0" y="226.0" width="2.5" height="74.0"/><rect class="dira" x="13.2" y="13.2" width="113.5" height="202.2"/><rect class="dira" x="57.0" y="215.5" width="69.0" height="10.5"/><rect class="lam" x="13.8" y="104.2" width="112.5" height="9.0"/><rect class="lam" x="13.8" y="93.9" width="112.5" height="9.0"/><rect class="lam" x="13.8" y="83.6" width="112.5" height="9.0"/><rect class="lam" x="13.8" y="73.2" width="112.5" height="9.0"/><rect class="lam" x="13.8" y="64.2" width="112.5" height="9.0"/><rect class="lam" x="13.8" y="54.0" width="112.5" height="9.0"/><rect class="lam" x="13.8" y="43.9" width="112.5" height="9.0"/><rect class="lam" x="13.8" y="33.6" width="112.5" height="9.0"/><rect class="lam" x="13.8" y="23.4" width="112.5" height="9.0"/><rect class="lam" x="13.8" y="13.2" width="112.5" height="9.0"/><rect class="kamna" x="13.2" y="164.5" width="31.0" height="45.0"/><path class="kridlo" d="M122.5 226.0V288.0"/><path class="oblouk" d="M122.5 288.0A62.0 62.0 0 0 1 60.5 226.0"/><text class="nal" x="70.0" y="46.2">horní lavice</text><text class="nal" x="70.0" y="95.8">spodní lavice</text><text class="nak" x="28.8" y="189.0">kamna</text><text class="" x="33.0" y="267.0">závětří</text></svg>
+  <p>Velká moc nebude, uvnitř má 1,1 na 2 metry. Čtyři se tam ale vejdeme: dva nahoru, kde je větší horko, a&nbsp;dva dolů.</p>
+  <p>Vepředu zbyde kousek závětří na ručníky. Skleněné dveře jdou otevřít jenom ven a&nbsp;západku nemají, takže uvnitř nikdo nezůstane zavřený. A&nbsp;kamna si zapnete mobilem klidně z&nbsp;gauče.</p>
 
-<section class="blok stena">
-  <img src="o/rez-1560.webp" srcset="o/rez-900.webp 900w,o/rez-1560.webp 1560w" sizes="(min-width:56rem) 52vw,90vw" width="1560" height="1862" loading="lazy" alt="Sauna rozříznutá po vrstvách: stěny, strop a podlaha">
-  <div>
-    <h2>Co bude ve stěně</h2>
-    <p style="margin-top:1.2rem">Zvenku dovnitř:</p>
-    <ol><li><b>Dřevěné lamely</b>, stojí tu už dnes</li><li><b>Větrozábrana</b>, aby netáhlo</li><li><b>Kamenná vata</b>, 10 cm, drží teplo</li><li><b>Hliníková fólie</b>, nepustí páru do stěny</li><li><b>Vzduchová mezera</b>, dřevo za ní vyschne</li><li><b>Smrkové palubky</b>, na ty si sáhnete</li></ol>
-  </div>
-</section>
+  <img class="siroky rez" src="o/rez-1560.webp" srcset="o/rez-900.webp 900w,o/rez-1560.webp 1560w" sizes="(min-width:56rem) 50rem,100vw" width="1560" height="1705" loading="lazy" alt="Sauna rozříznutá po vrstvách: stěny, strop a podlaha">
+  <p>A&nbsp;takhle by vypadala rozříznutá. Zvenku zůstane kůlna, jak ji znáte. Dovnitř dám deset&nbsp;centimetrů vaty, na ni hliníkovou fólii proti páře a&nbsp;přes to smrkové palubky.</p>
 
-<section class="blok vikendy">
-  <h2>Sedm víkendů</h2>
-  <ol><li>Vyklidím kůlnu a zateplím podlahu.</li><li>Postavím příčku a kostru stropu.</li><li>Elektrikář natáhne kabely, já dám do stěn vatu.</li><li>Přijde fólie a latě.</li><li>Obložím stěny a strop dřevem.</li><li>Osadím skleněné dveře, lavice a rošt.</li><li>Elektrikář zapojí kamna a poprvé zatopíme.</li></ol>
-</section>
+  <p>Vychází mi to na sedm víkendů. Nejdřív kůlnu vyklidím a&nbsp;zateplím podlahu, pak postavím příčku a&nbsp;strop. Kabely natáhnu sám. Až budou hotové palubky, dveře a&nbsp;lavice, zapojím i&nbsp;kamna. Boban to po mně celé zkontroluje a&nbsp;potom poprvé zatopíme.</p>
 
-<section class="blok konec">
-  <h2>Veselé Vánoce</h2>
-  <p>Štěpán</p>
-</section>
+  <p class="podpis">Veselé Vánoce<br>Štěpán</p>
+</div>
 </main>
 <script>
 (() => {
